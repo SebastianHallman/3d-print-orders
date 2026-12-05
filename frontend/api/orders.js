@@ -1,6 +1,6 @@
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
-/** @typedef {{ id: number, customer: string, model: string, status: string }} Order */
+/** @typedef {{ id: number, customer: string, model: string, notes?: string | null, status: string }} Order */
 
 /**
  * @param {AbortSignal} [signal]
@@ -15,6 +15,23 @@ export default async function getOrders(signal) {
 
   if (response.status === 401) return null;
   if (!response.ok) throw new Error(`Could not load orders (HTTP ${response.status})`);
+  return response.json();
+}
+
+/**
+ * @param {number} id
+ * @param {AbortSignal} [signal]
+ * @returns {Promise<Order | null>} The order, or null if it does not exist.
+ */
+export async function getOrder(id, signal) {
+  const response = await fetch(`${apiUrl}/orders/${id}`, {
+    credentials: "omit",
+    cache: "no-store",
+    signal,
+  });
+
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error(`Could not load order (HTTP ${response.status})`);
   return response.json();
 }
 
