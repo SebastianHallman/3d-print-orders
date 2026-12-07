@@ -34,27 +34,22 @@ export default function AdminPage() {
     return () => controller.abort();
   }, []);
 
-  async function onUpdateOrder(id: number, status: string) {
+  async function onUpdateOrder(id: number, status: string, rejectionReason?: string) {
+    setStatus("");
     try {
-      const res  = await updateOrder(id, status, csrfToken)
+      const response = await updateOrder(id, status, csrfToken, rejectionReason);
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-
-    if (res.ok) {
-      const updatedOrder: Order = await res.json();
-      setOrders(current =>
-      current?.map(order => order.id === id ? updatedOrder : order) ?? null
+      const updatedOrder: Order = await response.json();
+      setOrders((current) =>
+        current?.map((order) => order.id === id ? updatedOrder : order) ?? null
       );
-      setStatus("Status on order #" + id.toString() + " changed to " + status)
-      
-    } else {
-      setStatus("Could not update order #" + id.toString())
+      setStatus(`Order #${id} saved.`);
+      return true;
+    } catch {
+      setStatus(`Could not update order #${id}. Try again.`);
+      return false;
     }
-    
-      
-    } catch (error) {
-      console.log(error);
-    }
-    
   }
 
   async function onDeleteOrder(id: number) {
@@ -92,9 +87,7 @@ export default function AdminPage() {
         )}
       </header>
 
-      {status ?? (
-        <p>{status}</p>  
-      )}
+      <p role="status">{status}</p>
       {error ? (
         <p role="alert" className="mt-6">
           Could not load the dashboard. <a className="underline" href="/admin">Try again</a>

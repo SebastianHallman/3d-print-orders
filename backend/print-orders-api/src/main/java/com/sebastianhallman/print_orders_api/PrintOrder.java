@@ -1,5 +1,7 @@
 package com.sebastianhallman.print_orders_api;
 
+import java.time.Instant;
+
 import org.jspecify.annotations.Nullable;
 
 import jakarta.persistence.Entity;
@@ -18,8 +20,13 @@ public class PrintOrder {
     private String model;
     @Nullable 
     private String notes;
+    @Nullable
+    private String rejectionReason;
+    @Nullable
+    private String createdAt;
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
+
 
 
     protected PrintOrder () {}
@@ -28,6 +35,7 @@ public class PrintOrder {
         this.customer = customer;
         this.model = model;
         this.status = OrderStatus.QUEUED;
+        this.createdAt = Instant.now().toString();
     }
 
     public PrintOrder(String customer, String model, String notes) {
@@ -35,8 +43,18 @@ public class PrintOrder {
         this.model = model;
         this.status = OrderStatus.QUEUED;
         this.notes = notes;
+        this.createdAt = Instant.now().toString();
     }
     
+    public PrintOrder(String customer, String model, String notes, String rejectionReason) {
+        this.customer = customer;
+        this.model = model;
+        this.status = OrderStatus.QUEUED;
+        this.notes = notes;
+        this.rejectionReason = rejectionReason;
+        this.createdAt = Instant.now().toString();
+    }
+
     public int getId() {
         return this.id;
     }
@@ -59,5 +77,18 @@ public class PrintOrder {
 
     public String getNotes() {
         return this.notes;
+
+    }
+
+    public String getCreatedAt() {
+        return this.createdAt;
+    }
+
+    public String getRejectionReason() {
+        return this.rejectionReason;
+    }
+
+    public void setRejectionReason(String rejectionReason) {
+        this.rejectionReason = rejectionReason;
     }
 }

@@ -1,6 +1,15 @@
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
 
-/** @typedef {{ id: number, customer: string, model: string, notes?: string | null, status: string }} Order */
+/**
+ * @typedef {object} Order
+ * @property {number} id
+ * @property {string} customer
+ * @property {string} model
+ * @property {string | null} [notes]
+ * @property {"QUEUED" | "PRINTING" | "COMPLETED" | "REJECTED"} status
+ * @property {string | null} [createdAt]
+ * @property {string | null} [rejectionReason]
+ */
 
 /**
  * @param {AbortSignal} [signal]
@@ -46,7 +55,13 @@ export function addOrder(order) {
   });
 }
 
-export function updateOrder(id, status, csrfToken) {
+/**
+ * @param {number} id
+ * @param {string} status
+ * @param {string} csrfToken
+ * @param {string} [rejectionReason]
+ */
+export function updateOrder(id, status, csrfToken, rejectionReason) {
   if (typeof status !== "string") {
     throw new TypeError("Order status must be a string");
   }
@@ -60,10 +75,8 @@ export function updateOrder(id, status, csrfToken) {
     credentials: "include",
     redirect: "error",
     headers: { "Content-Type": "application/json", "X-CSRF-TOKEN": csrfToken },
-    body: JSON.stringify({status}),
+    body: JSON.stringify({ status, rejectionReason }),
   });
-
-
 }
 
 /**
