@@ -8,6 +8,7 @@ RUN npm ci
 
 COPY . /app/
 
+ARG NEXT_PUBLIC_API_URL=/api/backend
 RUN npm run build
 
 CMD [ "npm", "start" ]
