@@ -39,8 +39,8 @@ public class OrderController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<PrintOrder> getOrder(@PathVariable("id") int id) {
-        return ResponseEntity.of(this.orderService.getOrder(id));
+    public ResponseEntity<OrderTrackingResponse> getOrder(@PathVariable("id") int id) {
+        return ResponseEntity.of(this.orderService.getOrder(id).map(PrintOrder::toOrderTrackingResponse));
     }
 
     @DeleteMapping("/{id}")

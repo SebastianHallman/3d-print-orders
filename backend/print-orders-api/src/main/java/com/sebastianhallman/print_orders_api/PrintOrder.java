@@ -91,4 +91,8 @@ public class PrintOrder {
     public void setRejectionReason(String rejectionReason) {
         this.rejectionReason = rejectionReason;
     }
+
+    public OrderTrackingResponse toOrderTrackingResponse() {
+        return new OrderTrackingResponse(this.id, this.model, this.status, this.rejectionReason, this.createdAt);
+    }
 }

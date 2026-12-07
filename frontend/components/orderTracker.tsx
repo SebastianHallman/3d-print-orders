@@ -2,7 +2,7 @@
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
-import { getOrder, type Order } from "@/api/orders";
+import { getOrder, type OrderTrackingResponse } from "@/api/orders";
 
 const steps = [
   { status: "QUEUED", label: "Queued", text: "Waiting for its turn on the printer." },
@@ -10,7 +10,7 @@ const steps = [
   { status: "COMPLETED", label: "Completed", text: "Done! Come and pick it up." },
 ];
 
-type Result = { state: "found"; order: Order } | { state: "missing" } | { state: "error" };
+type Result = { state: "found"; order: OrderTrackingResponse } | { state: "missing" } | { state: "error" };
 
 export default function OrderTracker({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);

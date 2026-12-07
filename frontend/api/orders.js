@@ -11,6 +11,8 @@ const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8080";
  * @property {string | null} [rejectionReason]
  */
 
+/** @typedef {Pick<Order, "id" | "model" | "status" | "rejectionReason" | "createdAt">} OrderTrackingResponse */
+
 /**
  * @param {AbortSignal} [signal]
  * @returns {Promise<Order[] | null>} The orders, or null if login is required.
@@ -30,7 +32,7 @@ export default async function getOrders(signal) {
 /**
  * @param {number} id
  * @param {AbortSignal} [signal]
- * @returns {Promise<Order | null>} The order, or null if it does not exist.
+ * @returns {Promise<OrderTrackingResponse | null>} The tracking details, or null if the order does not exist.
  */
 export async function getOrder(id, signal) {
   const response = await fetch(`${apiUrl}/orders/${id}`, {
