@@ -9,8 +9,8 @@
 }
 
 :root {
-  --background: var(--color-cream);
-  --foreground: var(--color-cocoa);
+  --background: var(--color-cocoa);
+  --foreground: var(--color-cream);
 }
 
 @theme inline {
@@ -18,13 +18,6 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: var(--color-cocoa);
-    --foreground: var(--color-cream);
-  }
 }
 
 ::selection {

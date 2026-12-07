@@ -17,11 +17,12 @@ public class OrderService {
         return this.printOrderRepository.findAll();
     }
 
-    public void addOrder(String name, String model, String notes) {
-        this.printOrderRepository.save(new PrintOrder(name, model, notes));
+    public int addOrder(String name, String model, String notes) {
+        PrintOrder savedOrder = this.printOrderRepository.save(new PrintOrder(name, model, notes));
+        return savedOrder.getId();
     }
     
-    public Optional<PrintOrder> updateOrder(int id, String status){
+    public Optional<PrintOrder> updateOrder(int id, String status, String rejectionReason) {
         Optional<PrintOrder> orderLookup = this.printOrderRepository.findById(id);
         if (orderLookup.isEmpty()){
             return Optional.empty();
@@ -40,12 +41,20 @@ public class OrderService {
             case "completed":
                 orderStatus = OrderStatus.COMPLETED;
                 break;
+            case "rejected":
+                orderStatus = OrderStatus.REJECTED;
+                break;
             default:
                 orderStatus = order.getStatus();
                 break;
         }
 
         order.setStatus(orderStatus);
+        if (orderStatus == OrderStatus.REJECTED && rejectionReason != null) {
+            order.setRejectionReason(rejectionReason);
+        } else if (orderStatus != OrderStatus.REJECTED) {
+            order.setRejectionReason(null);
+        }
         return Optional.of(this.printOrderRepository.save(order));  
         
     }    
@@ -66,5 +75,7 @@ public class OrderService {
         return Optional.of(order);
         
     }
+
+
     
 }

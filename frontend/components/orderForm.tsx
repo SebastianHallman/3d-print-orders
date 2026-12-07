@@ -1,9 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { addOrder } from "@/api/orders";
 
 export default function OrderForm() {
+  const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [message, setMessage] = useState("");
 
@@ -35,7 +37,14 @@ export default function OrderForm() {
       }
 
       form.reset();
-      setMessage("Order received.");
+      const receipt = await response.json().catch(() => null);
+      const id = receipt?.id;
+      if (!Number.isSafeInteger(id) || id <= 0) {
+        setMessage("Order received. The tracking link is unavailable.");
+        return;
+      }
+
+      router.push(`/orders/${id}`);
     } catch {
       setMessage("Could not submit the order. Check the API and your browser console.");
     } finally {

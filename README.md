@@ -4,7 +4,7 @@ This project is a simple ordering system that my family can use to order 3D prin
 
 ## Repository structure
 
-```/frontend``` - Next.js frontend (NOT IMPLEMENTED YET)
+```/frontend``` - Next.js frontend
 ```/backend``` - Spring boot REST API with jdk 17
 
 ## Running the project
